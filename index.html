@@ -66,7 +66,7 @@ section[id]{ scroll-margin-top:calc(var(--head) + 10px); }
 @font-face{ font-family:"LA Serif"; font-style:italic; font-weight:400; font-display:swap; src:url("la-cormorant-i.woff2") format("woff2"); }
 @font-face{ font-family:"LA Sans"; font-style:normal; font-weight:300 600; font-display:swap; src:url("la-pretendard.woff2") format("woff2"); }
 
-/* 라엔느뷰티 · "Editorial Minimal" v0.2 — 다올 「완전 에디토리얼처럼」 · 뷰티 매거진 문법: 클로즈업 사진 · 사진과 판 경계에 걸친 제목(대문자 + 이탤릭 한 단어) · 넓은 여백 · 화면 폭 사진 띠 + 캡션 · 목차형 목록 · 메뉴판형 가격 · 거대 워드마크 푸터 · 아이보리 · 스톤 회녹 · 토프 · 모서리 2px */
+/* 라엔느뷰티 · "Editorial Minimal" v0.3.2 — 다올 「완전 에디토리얼처럼」 · 뷰티 매거진 문법: 클로즈업 사진 · 사진과 판 경계에 걸친 제목(대문자 + 이탤릭 한 단어) · 넓은 여백 · 화면 폭 사진 띠 + 캡션 · 목차형 목록 · 메뉴판형 가격 · 거대 워드마크 푸터 · 아이보리 · 스톤 회녹 · 토프 · 모서리 2px */
 :root{
   --ivory:#F5F2EC;
   --paper:#FBF9F5;
@@ -115,10 +115,11 @@ body{ color:var(--body); font-family:var(--sans); font-size:16px; font-weight:40
 .hero .ph{ overflow:hidden; z-index:0; } /* 자체 쌓임 맥락 — 그라데이션(::after)이 제목 위로 올라오지 않게 */
 .hero .ph img{ width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
 .hero .ph .slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.6s ease; }
-.hero .ph .slide.on{ opacity:1; }
+.hero .ph .slide.on{ opacity:1; z-index:2; }
+.hero .ph .slide.prev{ opacity:1; z-index:1; transition:none; } /* 옛 장은 새 장이 다 덮을 때까지 그대로(중간 바탕 비침 방지 · 코드 검토 #1) */
 /* h1이 걸치는 사진 가장자리에 스톤 그라데이션 — 어두운 장면에서도 제목 대비 유지(화면 검토 #1) · 모바일 = 아래 끝 */
-.hero .ph::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:clamp(56px,9vh,96px); background:linear-gradient(180deg,rgba(216,218,212,0) 0%,rgba(216,218,212,.88) 100%); pointer-events:none; z-index:1; }
-.hero .figcap{ z-index:2; }
+.hero .ph::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:clamp(56px,9vh,96px); background:linear-gradient(180deg,rgba(216,218,212,0) 0%,rgba(216,218,212,.88) 100%); pointer-events:none; z-index:3; }
+.hero .figcap{ z-index:4; }
 .hero .copy{ position:relative; display:flex; flex-direction:column; justify-content:center; padding:clamp(28px,5vw,80px) var(--gut); }
 .hero .issue{ display:flex; gap:14px; align-items:center; white-space:nowrap; }
 .hero .issue::after{ content:""; width:48px; height:1px; background:var(--gold); }
@@ -304,7 +305,7 @@ body{ color:var(--body); font-family:var(--sans); font-size:16px; font-weight:40
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-h">
-    <div class="ph" aria-roledescription="슬라이드" aria-label="라엔느뷰티 분위기 사진">
+    <div class="ph" role="group" aria-roledescription="슬라이드" aria-label="라엔느뷰티 분위기 사진">
       <img class="slide on" src="la-hero.webp" alt="맑은 피부결이 보이는 모델 얼굴 클로즈업" width="600" height="750" fetchpriority="high" />
       <img class="slide" src="la-hero2.webp" alt="흰 재킷을 입고 두 손을 모은 모델" width="600" height="750" loading="lazy" decoding="async" />
       <img class="slide" src="la-hero3.webp" alt="회색 바탕 앞에서 뺨에 손을 가볍게 댄 여성" width="600" height="750" loading="lazy" decoding="async" />
@@ -324,7 +325,7 @@ body{ color:var(--body); font-family:var(--sans); font-size:16px; font-weight:40
   </section>
 
   <section class="manifesto" aria-label="라엔느뷰티 소개 한 줄">
-    <figure class="mf-ph reveal"><img src="la-tex1.webp" alt="베이지 바탕 위에 길게 펴 바른 흰 크림 질감" width="1400" height="1488" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 02 — texture</figcaption></figure>
+    <figure class="mf-ph reveal"><img src="la-tex1.webp" alt="베이지 바탕 위에 길게 펴 바른 흰 크림 질감" width="1280" height="1361" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Fig. 02 — texture</figcaption></figure>
     <div class="mf-txt reveal">
       <span class="kicker" lang="en">Issue 01 — Introduction</span>
       <p class="big">라엔느뷰티는 고객 한 분 한 분의 피부 고민을 세심하게 다루는 퍼스널 스킨케어 전문점입니다.</p>
@@ -383,10 +384,10 @@ body{ color:var(--body); font-family:var(--sans); font-size:16px; font-weight:40
         <p class="note">피부 상태에 따라 관리 결과는 다를 수 있어요.</p>
       </div>
       <div class="strip reveal">
-        <figure><img src="la-case1.webp" alt="코 주변 모공 관리 전(위)과 후(아래) 사진" width="900" height="900" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Case 01</figcaption></figure>
-        <figure><img src="la-case2.webp" alt="볼 피부 관리 전후를 나란히 놓은 사진" width="900" height="900" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Case 02</figcaption></figure>
-        <figure><img src="la-case3.webp" alt="턱선 아래 피부 관리 전후를 나란히 놓은 사진" width="900" height="900" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Case 03</figcaption></figure>
-        <figure><img src="la-case4.webp" alt="얼굴 옆선 관리 전(위)과 후(아래) 사진" width="900" height="900" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Case 04</figcaption></figure>
+        <figure><img src="la-case1.webp" alt="관리 전후 비교 사진 1" width="900" height="900" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Case 01</figcaption></figure>
+        <figure><img src="la-case2.webp" alt="관리 전후 비교 사진 2" width="900" height="900" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Case 02</figcaption></figure>
+        <figure><img src="la-case3.webp" alt="관리 전후 비교 사진 3" width="900" height="900" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Case 03</figcaption></figure>
+        <figure><img src="la-case4.webp" alt="관리 전후 비교 사진 4" width="900" height="900" loading="lazy" decoding="async" /><figcaption class="cap" lang="en">Case 04</figcaption></figure>
       </div>
     </div>
   </section>
@@ -495,8 +496,10 @@ body{ color:var(--body); font-family:var(--sans); font-size:16px; font-weight:40
         if(slides[n].complete && slides[n].naturalWidth>0) break;
       }
       if(n===si) return;
-      slides[si].classList.remove('on');
+      var old=slides[si];
+      old.classList.add('prev'); old.classList.remove('on');
       slides[n].classList.add('on');
+      setTimeout(function(){ old.classList.remove('prev'); }, 1700);
       si=n;
     }, 5200);
   }
